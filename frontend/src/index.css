@@ -80,14 +80,52 @@
 }
 
 .vinyl-platter {
-  background: repeating-radial-gradient(
-    circle at center,
-    var(--color-paper) 0px,
-    var(--color-paper) 5px,
-    var(--color-paper-3) 6px,
-    var(--color-paper) 7px
-  );
+  background: repeating-radial-gradient(circle at center,
+      var(--color-paper) 0px,
+      var(--color-paper) 5px,
+      var(--color-paper-3) 6px,
+      var(--color-paper) 7px);
   border: 2px solid var(--color-rule-2);
+}
+
+/* Club marquee ticker (pauses on hover and focus) */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track,
+.marquee-wrap:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Request card entrance (visible by default, enhanced with @starting-style) */
+.request-enter {
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+
+@starting-style {
+  .request-enter {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -95,7 +133,8 @@
   .animate-eq-1,
   .animate-eq-2,
   .animate-eq-3,
-  .animate-vinyl-spin {
+  .animate-vinyl-spin,
+  .marquee-track {
     animation: none;
   }
 }

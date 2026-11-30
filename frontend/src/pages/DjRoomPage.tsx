@@ -4,7 +4,7 @@ import { getRoom, updateRequestStatus, getWebSocketUrl } from '../api/client';
 import type { Room, SongRequest, RequestStatus, WSMessage } from '../types';
 import { RequestCard } from '../components/RequestCard';
 import { QrCodeModal } from '../components/QrCodeModal';
-import { playNotificationSound } from '../utils/helpers';
+import { playNotificationSound, playFaderClick } from '../utils/helpers';
 import {
   QrCode,
   Radio,
@@ -316,7 +316,10 @@ export const DjRoomPage: React.FC = () => {
           <div className="flex items-center bg-paper-2 p-1 rounded-card border border-rule self-start sm:self-auto">
             <button
               type="button"
-              onClick={() => setActiveTab('queue')}
+              onClick={() => {
+                if (activeTab !== 'queue') playFaderClick();
+                setActiveTab('queue');
+              }}
               className={`flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-sm font-semibold transition-colors cursor-pointer ${
                 activeTab === 'queue'
                   ? 'bg-accent text-accent-ink font-bold'
@@ -338,7 +341,10 @@ export const DjRoomPage: React.FC = () => {
 
             <button
               type="button"
-              onClick={() => setActiveTab('history')}
+              onClick={() => {
+                if (activeTab !== 'history') playFaderClick();
+                setActiveTab('history');
+              }}
               className={`flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-sm font-semibold transition-colors cursor-pointer ${
                 activeTab === 'history'
                   ? 'bg-accent text-accent-ink font-bold'

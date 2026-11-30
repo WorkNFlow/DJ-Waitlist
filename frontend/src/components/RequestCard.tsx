@@ -34,7 +34,7 @@ export const RequestCard: React.FC<RequestCardProps> = ({
 
   return (
     <article
-      className={`relative group rounded-card p-4 sm:p-5 border transition-colors duration-150 ${
+      className={`request-enter relative group rounded-card p-4 sm:p-5 border transition-colors duration-150 ${
         isNew
           ? 'bg-paper-3 border-accent'
           : isPending

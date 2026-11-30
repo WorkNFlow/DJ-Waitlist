@@ -46,6 +46,54 @@ export function playNotificationSound() {
 }
 
 /**
+ * Короткий тактильный щелчок фейдера/переключателя через Web Audio API
+ */
+export function playFaderClick() {
+  try {
+    const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextClass) return;
+
+    const ctx = new AudioContextClass();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(240, now);
+    osc.frequency.exponentialRampToValueAtTime(75, now + 0.035);
+
+    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.04);
+
+    setTimeout(() => {
+      ctx.close().catch(() => {});
+    }, 100);
+  } catch {
+    // Игнорируем блокировку автовоспроизведения
+  }
+}
+
+/**
+ * Навигация с нативным View Transition API, если поддерживается браузером
+ */
+export function navigateWithTransition(navigate: (to: string) => void, to: string) {
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
+  if (typeof doc.startViewTransition === 'function') {
+    doc.startViewTransition(() => {
+      navigate(to);
+    });
+    return;
+  }
+  navigate(to);
+}
+
+/**
  * Форматирование времени заказа
  */
 export function formatTimeAgo(isoDate: string): string {
