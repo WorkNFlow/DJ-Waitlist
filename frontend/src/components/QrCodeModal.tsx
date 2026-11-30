@@ -27,7 +27,8 @@ export const QrCodeModal: React.FC<QrCodeModalProps> = ({
 
   if (!isOpen) return null;
 
-  const guestUrl = `${window.location.origin}/room/${roomCode}`;
+  const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const guestUrl = `${window.location.origin}${baseUrl}/room/${roomCode}`;
 
   const handleCopy = async () => {
     try {
