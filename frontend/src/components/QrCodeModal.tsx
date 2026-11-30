@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { X, Copy, Check, ExternalLink, Radio } from 'lucide-react';
+import { X, Copy, Check, ExternalLink } from 'lucide-react';
 
 interface QrCodeModalProps {
   isOpen: boolean;
@@ -45,42 +45,32 @@ export const QrCodeModal: React.FC<QrCodeModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="qr-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-paper/90"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-sm rounded-3xl bg-[#10121a] border border-[#232738] p-6 sm:p-7 text-center shadow-2xl shadow-black/80 flex flex-col items-center overflow-hidden"
+        className="relative w-full max-w-sm rounded-card bg-paper-2 border border-rule p-6 sm:p-7 text-center flex flex-col items-center"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Декоративный свет */}
-        <div className="absolute -top-16 -left-16 w-44 h-44 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-16 -right-16 w-44 h-44 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-
         {/* Кнопка закрытия */}
         <button
           type="button"
           onClick={onClose}
           aria-label="Закрыть модальное окно"
-          className="absolute top-4 right-4 p-2 text-zinc-400 hover:text-white rounded-xl hover:bg-[#1a1d2b] transition-colors cursor-pointer"
+          className="absolute top-4 right-4 p-2 text-muted hover:text-ink rounded-[var(--radius-control)] hover:bg-paper-3 transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
-        {/* Заголовок карточки в стиле VIP Pass */}
-        <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-3">
-          <Radio className="w-3.5 h-3.5" />
-          <span>Гостевой доступ в эфир</span>
-        </div>
-
-        <h3 id="qr-modal-title" className="text-2xl font-black text-white tracking-tight mb-1">
+        <h3 id="qr-modal-title" className="text-2xl font-extrabold text-ink tracking-tight mb-1.5 mt-1">
           Заказ треков у DJ
         </h3>
-        <p className="text-xs text-zinc-400 mb-6 max-w-xs">
-          Наведите камеру смартфона на QR-код для моментального перехода к заказу песни
+        <p className="text-sm text-muted mb-6 max-w-xs">
+          Наведите камеру смартфона на QR-код, чтобы открыть страницу заказа
         </p>
 
         {/* QR Code Container с четким контрастом */}
-        <div className="relative group bg-white p-5 rounded-2xl shadow-xl shadow-black/50 mb-6 flex items-center justify-center ring-4 ring-white/10">
+        <div className="bg-ink p-4 rounded-lg mb-5 flex items-center justify-center">
           <QRCodeSVG
             value={guestUrl}
             size={220}
@@ -89,25 +79,25 @@ export const QrCodeModal: React.FC<QrCodeModalProps> = ({
           />
         </div>
 
-        {/* Номер комнаты крупным LED-шрифтом */}
-        <div className="w-full bg-[#0a0b10] border border-[#232738] rounded-2xl p-3.5 mb-4">
-          <div className="text-[11px] uppercase tracking-widest text-zinc-500 font-semibold mb-0.5">
+        {/* Номер комнаты */}
+        <div className="w-full border-t border-b border-rule py-3.5 mb-4">
+          <div className="text-xs text-muted font-medium mb-0.5">
             Код комнаты для ручного ввода
           </div>
-          <div className="text-4xl font-black tracking-widest text-amber-400 select-all font-mono tabular-nums">
+          <div className="text-4xl font-extrabold tracking-widest text-accent select-all font-mono tabular-nums">
             {roomCode}
           </div>
         </div>
 
         {/* Ссылка и кнопка копирования */}
-        <div className="w-full flex items-center gap-2 bg-[#161926] rounded-xl p-2.5 text-xs text-zinc-300 mb-4 border border-[#232738]">
-          <span className="truncate flex-1 text-left font-mono pl-1 text-[11px] text-zinc-400">
+        <div className="w-full flex items-center gap-2 bg-paper-3 rounded-[var(--radius-control)] p-2 text-xs text-ink-2 mb-4 border border-rule">
+          <span className="truncate flex-1 text-left font-mono pl-1.5 text-xs text-muted">
             {guestUrl}
           </span>
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-400 hover:bg-amber-300 active:scale-[0.98] text-black rounded-lg font-bold text-xs transition-all cursor-pointer shrink-0 shadow-sm"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-accent hover:bg-accent-hover active:scale-[0.98] text-accent-ink rounded-lg font-bold text-xs transition-colors transition-transform cursor-pointer shrink-0"
             title="Скопировать ссылку"
           >
             {copied ? (
@@ -124,12 +114,11 @@ export const QrCodeModal: React.FC<QrCodeModalProps> = ({
           </button>
         </div>
 
-        {/* Прямая ссылка для тестирования на этом же устройстве */}
         <a
           href={guestUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-amber-400 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-accent transition-colors"
         >
           <span>Открыть стол заказов в новой вкладке</span>
           <ExternalLink className="w-3 h-3" />

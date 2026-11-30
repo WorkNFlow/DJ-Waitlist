@@ -196,12 +196,10 @@ export const DjRoomPage: React.FC = () => {
 
   if (loading) {
     return (
-      <main className="min-h-screen flex flex-col items-center justify-center p-4">
-        <div className="relative mb-5">
-          <Disc3 className="w-14 h-14 text-amber-400 animate-vinyl-spin" />
-        </div>
-        <p className="text-zinc-300 font-medium text-sm tracking-wide">
-          Запуск DJ-пульта...
+      <main className="min-h-dvh flex flex-col items-center justify-center p-4">
+        <Disc3 className="w-12 h-12 text-accent animate-vinyl-spin mb-4" />
+        <p className="text-ink-2 font-medium text-sm">
+          Запуск DJ-пульта
         </p>
       </main>
     );
@@ -209,17 +207,17 @@ export const DjRoomPage: React.FC = () => {
 
   if (error || !room) {
     return (
-      <main className="min-h-screen flex flex-col items-center justify-center p-4 text-center">
-        <div className="w-16 h-16 rounded-2xl bg-rose-950/60 border border-rose-800/40 text-rose-400 flex items-center justify-center mb-4">
-          <AlertCircle className="w-8 h-8" />
+      <main className="min-h-dvh flex flex-col items-center justify-center p-4 text-center">
+        <div className="w-12 h-12 rounded-card bg-error-bg border border-error-rule text-error flex items-center justify-center mb-4">
+          <AlertCircle className="w-6 h-6" />
         </div>
-        <h2 className="text-2xl font-black text-white mb-2">{error || 'Комната не найдена'}</h2>
-        <p className="text-sm text-zinc-400 mb-6 max-w-sm">
+        <h2 className="text-2xl font-extrabold text-ink mb-2">{error || 'Комната не найдена'}</h2>
+        <p className="text-sm text-muted mb-6 max-w-sm">
           Возможно, сессия была завершена или сервер перезагрузился. Вы можете создать новую комнату на главной.
         </p>
         <Link
           to="/"
-          className="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-sm transition-all"
+          className="px-5 py-2.5 rounded-[var(--radius-control)] bg-accent hover:bg-accent-hover text-accent-ink font-bold text-sm transition-colors"
         >
           На главную
         </Link>
@@ -228,66 +226,58 @@ export const DjRoomPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen pb-16 flex flex-col">
-      {/* Главная DJ-панель (Header Console) */}
-      <header className="sticky top-0 z-30 bg-[#090a0f]/90 backdrop-blur-xl border-b border-[#232738] px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
-        {/* Левая часть: лого, эквалайзер, комната */}
-        <div className="flex items-center gap-3.5 sm:gap-5">
+    <div className="min-h-dvh pb-16 flex flex-col">
+      {/* Главная DJ-панель */}
+      <header className="sticky top-0 z-30 bg-paper border-b border-rule px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+        {/* Левая часть: лого, комната, соединение */}
+        <div className="flex items-center gap-3 sm:gap-5">
           <Link
             to="/"
             title="DJ Request"
-            className="flex items-center gap-2.5 group cursor-pointer"
+            className="flex items-center gap-2 text-ink hover:text-accent transition-colors cursor-pointer"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1c2030] to-[#12141e] border border-[#2b3047] flex items-center justify-center text-amber-400 shadow-lg group-hover:border-amber-400/50 transition-colors">
-              <Radio className="w-5 h-5 group-hover:scale-105 transition-transform" />
-            </div>
-            <div className="hidden md:flex flex-col">
-              <span className="font-extrabold text-white text-base leading-tight tracking-tight">
-                DJ REQUEST
-              </span>
-              <span className="text-[10px] text-zinc-400 uppercase tracking-widest font-mono">
-                Live Console
-              </span>
-            </div>
+            <Radio className="w-5 h-5 text-accent" />
+            <span className="hidden md:inline font-extrabold text-base tracking-tight">
+              DJ REQUEST
+            </span>
           </Link>
 
-          <div className="h-6 w-px bg-[#232738] hidden sm:block" />
+          <div className="h-5 w-px bg-rule hidden sm:block" />
 
-          {/* Номер комнаты со светодиодным акцентом */}
-          <div className="flex items-center gap-2 bg-[#10121a] border border-[#232738] px-3.5 py-1.5 rounded-xl">
-            <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest hidden sm:inline">
-              Комната:
+          {/* Номер комнаты */}
+          <div className="flex items-center gap-2 bg-paper-2 border border-rule px-3 py-1.5 rounded-[var(--radius-control)]">
+            <span className="text-xs text-muted font-medium hidden sm:inline">
+              Комната
             </span>
-            <span className="text-xl sm:text-2xl font-black font-mono tracking-wider text-amber-400 tabular-nums">
+            <span className="text-lg sm:text-xl font-extrabold font-mono text-accent tabular-nums">
               #{room.code}
             </span>
           </div>
 
-          {/* Индикатор эфира и анимация эквалайзера */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#10121a] border border-[#232738]">
+          {/* Статус WebSocket-соединения */}
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] bg-paper-2 border border-rule" role="status">
             {wsStatus === 'connected' ? (
               <>
-                {/* Анимированный эквалайзер */}
-                <div className="flex items-end gap-0.5 h-3.5 w-4">
-                  <div className="w-1 bg-emerald-400 rounded-full animate-eq-1" />
-                  <div className="w-1 bg-emerald-400 rounded-full animate-eq-2" />
-                  <div className="w-1 bg-emerald-400 rounded-full animate-eq-3" />
+                <div className="flex items-end gap-0.5 h-3.5 w-4" aria-hidden="true">
+                  <div className="w-1 h-full bg-success rounded-full animate-eq-1" />
+                  <div className="w-1 h-full bg-success rounded-full animate-eq-2" />
+                  <div className="w-1 h-full bg-success rounded-full animate-eq-3" />
                 </div>
-                <span className="text-emerald-400 text-xs font-bold uppercase tracking-wider hidden sm:inline font-mono">
-                  В эфире
+                <span className="text-success text-xs font-semibold hidden sm:inline">
+                  На связи
                 </span>
               </>
             ) : wsStatus === 'connecting' ? (
               <>
-                <Loader2 className="w-3.5 h-3.5 text-amber-400 animate-spin" />
-                <span className="text-amber-400 text-xs font-medium hidden sm:inline">
-                  Подключение...
+                <Loader2 className="w-3.5 h-3.5 text-accent animate-spin" />
+                <span className="text-accent text-xs font-medium hidden sm:inline">
+                  Подключение
                 </span>
               </>
             ) : (
               <>
-                <span className="w-2 h-2 rounded-full bg-rose-500" />
-                <span className="text-rose-400 text-xs font-medium hidden sm:inline">
+                <AlertCircle className="w-3.5 h-3.5 text-error" />
+                <span className="text-error text-xs font-medium hidden sm:inline">
                   Офлайн
                 </span>
               </>
@@ -301,7 +291,8 @@ export const DjRoomPage: React.FC = () => {
             type="button"
             onClick={fetchRoomData}
             title="Обновить список треков"
-            className="p-2.5 rounded-xl bg-[#10121a] hover:bg-[#1a1d2b] text-zinc-400 hover:text-white border border-[#232738] transition-all cursor-pointer active:scale-[0.97]"
+            aria-label="Обновить список треков"
+            className="p-2.5 rounded-[var(--radius-control)] bg-paper-2 hover:bg-paper-3 text-muted hover:text-ink border border-rule transition-colors transition-transform cursor-pointer active:scale-[0.97]"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
@@ -309,9 +300,9 @@ export const DjRoomPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsQrModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.98] text-black font-extrabold text-xs uppercase tracking-wider shadow-md shadow-amber-400/20 transition-all cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-[var(--radius-control)] bg-accent hover:bg-accent-hover active:scale-[0.98] text-accent-ink font-bold text-sm transition-colors transition-transform cursor-pointer"
           >
-            <QrCode className="w-4 h-4 stroke-[2.5]" />
+            <QrCode className="w-4 h-4 stroke-[2.25]" />
             <span className="hidden sm:inline">QR-код гостям</span>
             <span className="sm:hidden">QR</span>
           </button>
@@ -322,23 +313,23 @@ export const DjRoomPage: React.FC = () => {
       <main className="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 lg:p-8">
         {/* Панель фильтров: Очередь / История / Поиск */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-6">
-          <div className="flex items-center bg-[#10121a] p-1.5 rounded-2xl border border-[#232738] self-start sm:self-auto shadow-sm">
+          <div className="flex items-center bg-paper-2 p-1 rounded-card border border-rule self-start sm:self-auto">
             <button
               type="button"
               onClick={() => setActiveTab('queue')}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-sm font-semibold transition-colors cursor-pointer ${
                 activeTab === 'queue'
-                  ? 'bg-amber-400 text-black shadow-md shadow-amber-400/20 font-extrabold'
-                  : 'text-zinc-400 hover:text-white'
+                  ? 'bg-accent text-accent-ink font-bold'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               <Music className="w-4 h-4" />
               <span>Очередь</span>
               <span
-                className={`text-[11px] px-2 py-0.5 rounded-full font-mono font-bold tabular-nums ${
+                className={`text-xs px-2 py-0.5 rounded-pill font-mono font-bold tabular-nums ${
                   activeTab === 'queue'
-                    ? 'bg-black text-amber-400'
-                    : 'bg-[#1e2233] text-zinc-300'
+                    ? 'bg-paper text-accent'
+                    : 'bg-paper-3 text-ink-2'
                 }`}
               >
                 {queueRequests.length}
@@ -348,19 +339,19 @@ export const DjRoomPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('history')}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-[var(--radius-control)] text-sm font-semibold transition-colors cursor-pointer ${
                 activeTab === 'history'
-                  ? 'bg-amber-400 text-black shadow-md shadow-amber-400/20 font-extrabold'
-                  : 'text-zinc-400 hover:text-white'
+                  ? 'bg-accent text-accent-ink font-bold'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>История</span>
               <span
-                className={`text-[11px] px-2 py-0.5 rounded-full font-mono font-bold tabular-nums ${
+                className={`text-xs px-2 py-0.5 rounded-pill font-mono font-bold tabular-nums ${
                   activeTab === 'history'
-                    ? 'bg-black text-amber-400'
-                    : 'bg-[#1e2233] text-zinc-300'
+                    ? 'bg-paper text-accent'
+                    : 'bg-paper-3 text-ink-2'
                 }`}
               >
                 {historyRequests.length}
@@ -373,40 +364,31 @@ export const DjRoomPage: React.FC = () => {
             <div className="relative max-w-xs w-full">
               <input
                 type="text"
-                placeholder="Поиск по названию или имени..."
+                placeholder="Поиск по названию или имени"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#10121a] border border-[#232738] focus:border-amber-400 rounded-xl px-3.5 py-2.5 pl-9 text-xs text-white placeholder:text-zinc-500 outline-none transition-colors"
+                className="w-full bg-paper-2 border border-rule focus:border-accent rounded-[var(--radius-control)] px-3.5 py-2.5 pl-9 text-sm text-ink placeholder:text-muted transition-colors"
               />
-              <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           )}
         </div>
 
         {/* Список треков */}
         {displayedList.length === 0 ? (
-          /* Empty State — Винил в ожидании */
-          <div className="flex flex-col items-center justify-center p-10 sm:p-16 rounded-3xl bg-[#10121a]/60 border border-[#232738] text-center my-6 relative overflow-hidden">
-            {/* Фоновое свечение */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
+          <div className="flex flex-col items-center justify-center p-10 sm:p-14 rounded-card bg-paper-2 border border-rule text-center my-6">
+            <Disc3 className="w-12 h-12 text-muted mb-4 animate-vinyl-spin" />
 
-            <div className="relative mb-5">
-              <div className="w-24 h-24 rounded-full bg-[#161926] border-2 border-[#2b3047] flex items-center justify-center shadow-xl">
-                <Disc3 className="w-12 h-12 text-zinc-500 group-hover:text-amber-400 transition-colors animate-vinyl-spin" />
-              </div>
-              <div className="absolute inset-0 rounded-full border border-dashed border-amber-400/20 animate-pulse pointer-events-none" />
-            </div>
-
-            <h3 className="text-xl font-bold text-white mb-2">
+            <h3 className="text-xl font-bold text-ink mb-2">
               {activeTab === 'queue'
                 ? searchQuery
                   ? 'Ничего не найдено по запросу'
                   : 'Очередь треков пуста'
                 : 'История пока чиста'}
             </h3>
-            <p className="text-sm text-zinc-400 max-w-sm mb-6 leading-relaxed">
+            <p className="text-sm text-muted max-w-sm mb-6 leading-relaxed">
               {activeTab === 'queue'
-                ? 'Выведите QR-код на экран или назовите код комнаты в микрофон, чтобы гости могли заказать свои любимые треки.'
+                ? 'Выведите QR-код на экран или назовите код комнаты в микрофон, чтобы гости могли заказать треки.'
                 : 'Здесь будут сохраняться сыгранные и отклоненные треки вашей сессии.'}
             </p>
 
@@ -414,9 +396,9 @@ export const DjRoomPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsQrModalOpen(true)}
-                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-amber-400/20 active:scale-[0.98] transition-all cursor-pointer"
+                className="flex items-center gap-2 px-5 py-3 rounded-[var(--radius-control)] bg-accent hover:bg-accent-hover text-accent-ink font-bold text-sm whitespace-nowrap active:scale-[0.98] transition-colors transition-transform cursor-pointer"
               >
-                <QrCode className="w-4 h-4 stroke-[2.5]" />
+                <QrCode className="w-4 h-4 stroke-[2.25]" />
                 <span>Открыть QR-код для гостей</span>
               </button>
             )}

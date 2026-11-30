@@ -207,10 +207,10 @@ export const GuestRoomPage: React.FC = () => {
 
   if (loadingRoom) {
     return (
-      <main className="min-h-screen flex flex-col items-center justify-center p-4">
-        <Disc3 className="w-12 h-12 text-amber-400 animate-vinyl-spin mb-4" />
-        <p className="text-zinc-400 text-xs uppercase tracking-widest font-mono">
-          Подключение к эфиру DJ...
+      <main className="min-h-dvh flex flex-col items-center justify-center p-4">
+        <Disc3 className="w-12 h-12 text-accent animate-vinyl-spin mb-4" />
+        <p className="text-muted text-sm font-medium">
+          Подключение к комнате
         </p>
       </main>
     );
@@ -218,17 +218,17 @@ export const GuestRoomPage: React.FC = () => {
 
   if (roomError || !room) {
     return (
-      <main className="min-h-screen flex flex-col items-center justify-center p-4 text-center">
-        <div className="w-16 h-16 rounded-2xl bg-rose-950/60 border border-rose-800/40 text-rose-400 flex items-center justify-center mb-4">
-          <AlertCircle className="w-8 h-8" />
+      <main className="min-h-dvh flex flex-col items-center justify-center p-4 text-center">
+        <div className="w-12 h-12 rounded-card bg-error-bg border border-error-rule text-error flex items-center justify-center mb-4">
+          <AlertCircle className="w-6 h-6" />
         </div>
-        <h2 className="text-2xl font-black text-white mb-2">{roomError || 'Комната не найдена'}</h2>
-        <p className="text-sm text-zinc-400 mb-6 max-w-xs leading-relaxed">
+        <h2 className="text-2xl font-extrabold text-ink mb-2">{roomError || 'Комната не найдена'}</h2>
+        <p className="text-sm text-muted mb-6 max-w-xs leading-relaxed">
           Проверьте правильность кода у диджея или вернитесь на главную страницу
         </p>
         <Link
           to="/"
-          className="px-6 py-3 rounded-xl bg-[#161926] hover:bg-[#232738] text-white font-bold text-xs uppercase tracking-wider border border-[#2b3047] transition-all cursor-pointer"
+          className="px-5 py-2.5 rounded-[var(--radius-control)] bg-paper-2 hover:bg-paper-3 text-ink font-semibold text-sm border border-rule transition-colors cursor-pointer"
         >
           На главную
         </Link>
@@ -237,31 +237,28 @@ export const GuestRoomPage: React.FC = () => {
   }
 
   return (
-    <main className="min-h-screen pb-14 pt-4 px-4 sm:px-6 max-w-lg mx-auto flex flex-col justify-between">
+    <main className="min-h-dvh pb-14 pt-4 px-4 sm:px-6 max-w-lg mx-auto flex flex-col justify-between">
       <div>
         {/* Шапка гостевой страницы */}
-        <header className="flex items-center justify-between pb-4 mb-5 border-b border-[#232738]">
+        <header className="flex items-center justify-between pb-4 mb-5 border-b border-rule">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1c2030] to-[#12141e] border border-[#2b3047] flex items-center justify-center text-amber-400 shadow-md">
-              <Disc3 className="w-5 h-5 animate-vinyl-spin" />
-            </div>
+            <Disc3 className="w-6 h-6 text-accent animate-vinyl-spin shrink-0" />
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-extrabold text-white">DJ Room</h1>
-                <span className="font-mono font-bold text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2 py-0.5 rounded text-xs tabular-nums">
+                <h1 className="text-base font-extrabold text-ink">DJ Room</h1>
+                <span className="font-mono font-bold text-accent bg-paper-2 border border-rule px-2 py-0.5 rounded-md text-xs tabular-nums">
                   #{room.code}
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>DJ принимает заказы</span>
+              <div className="text-xs text-success font-medium">
+                DJ принимает заказы
               </div>
             </div>
           </div>
 
           <Link
             to="/"
-            className="text-[11px] text-zinc-400 hover:text-white transition-colors py-1.5 px-3 rounded-lg bg-[#10121a] border border-[#232738]"
+            className="text-xs text-muted hover:text-ink transition-colors py-1.5 px-3 rounded-[var(--radius-control)] bg-paper-2 border border-rule"
           >
             Выход
           </Link>
@@ -269,13 +266,13 @@ export const GuestRoomPage: React.FC = () => {
 
         {/* Уведомление об успешной отправке */}
         {successMessage && (
-          <div className="mb-5 p-4 rounded-2xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-100 flex items-start gap-3 shadow-lg shadow-emerald-950/40 animate-in fade-in duration-300">
-            <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+          <div className="mb-5 p-4 rounded-card bg-success-bg border border-success-rule text-ink flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-success shrink-0 mt-0.5" />
             <div>
-              <div className="font-bold text-xs uppercase tracking-wider text-emerald-300">
-                Трек отправлен диджею!
+              <div className="font-bold text-sm text-success">
+                Трек отправлен диджею
               </div>
-              <div className="text-xs text-emerald-200/80 mt-0.5 leading-relaxed">
+              <div className="text-xs text-ink-2 mt-0.5 leading-relaxed">
                 Диджей увидит вашу заявку у себя в очереди треков.
               </div>
             </div>
@@ -284,17 +281,17 @@ export const GuestRoomPage: React.FC = () => {
 
         {/* Ошибка отправки */}
         {submitError && (
-          <div className="mb-5 p-4 rounded-2xl bg-rose-950/60 border border-rose-500/40 text-rose-100 flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-            <div className="text-xs text-rose-200">{submitError}</div>
+          <div className="mb-5 p-4 rounded-card bg-error-bg border border-error-rule text-error flex items-start gap-3">
+            <AlertCircle className="w-5 h-5 text-error shrink-0 mt-0.5" />
+            <div className="text-sm">{submitError}</div>
           </div>
         )}
 
         {/* Форма заказа песни */}
-        <section className="deck-card border border-[#232738] rounded-3xl p-5 sm:p-6 shadow-xl mb-6">
+        <section className="bg-paper-2 border border-rule rounded-card p-5 sm:p-6 mb-6">
           <div className="mb-4">
-            <h2 className="text-xl font-black text-white">Заказать песню</h2>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <h2 className="text-xl font-extrabold text-ink">Заказать песню</h2>
+            <p className="text-sm text-muted mt-0.5">
               Напишите название трека или исполнителя
             </p>
           </div>
@@ -302,14 +299,14 @@ export const GuestRoomPage: React.FC = () => {
           {/* Быстрые теги настроения */}
           <div className="mb-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest font-mono">
-                Быстрый акцент (выберите один)
+              <span className="text-xs font-medium text-muted">
+                Быстрый акцент (необязательно)
               </span>
               {selectedVibeTag && (
                 <button
                   type="button"
                   onClick={() => setSelectedVibeTag(null)}
-                  className="text-[10px] text-zinc-500 hover:text-zinc-300 font-mono underline cursor-pointer"
+                  className="text-xs text-muted hover:text-ink underline cursor-pointer"
                 >
                   Сбросить
                 </button>
@@ -324,14 +321,14 @@ export const GuestRoomPage: React.FC = () => {
                     key={v.label}
                     type="button"
                     onClick={() => handleVibeTagClick(v.tag)}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-control)] text-xs transition-colors transition-transform cursor-pointer ${
                       isSelected
-                        ? 'bg-amber-400/20 border border-amber-400 text-amber-300 font-bold shadow-sm shadow-amber-400/20 scale-[1.02]'
-                        : 'bg-[#161926] hover:bg-[#1f2335] active:scale-[0.97] border border-[#2b3047] text-zinc-300 hover:text-white'
+                        ? 'bg-accent text-accent-ink font-bold border border-accent'
+                        : 'bg-paper-3 hover:bg-paper active:scale-[0.97] border border-rule text-ink-2 hover:text-ink'
                     }`}
                   >
                     <IconComponent
-                      className={`w-3.5 h-3.5 ${isSelected ? 'text-amber-400' : 'text-zinc-400'}`}
+                      className={`w-3.5 h-3.5 ${isSelected ? 'text-accent-ink' : 'text-muted'}`}
                     />
                     <span>{v.label}</span>
                   </button>
@@ -345,9 +342,9 @@ export const GuestRoomPage: React.FC = () => {
             <div>
               <label
                 htmlFor="song-text"
-                className="block text-[11px] font-bold text-zinc-300 mb-1.5 uppercase tracking-wider"
+                className="block text-sm font-semibold text-ink-2 mb-1.5"
               >
-                Песня или артист <span className="text-amber-400">*</span>
+                Песня или артист <span className="text-accent">*</span>
               </label>
               <div className="relative">
                 <input
@@ -358,9 +355,9 @@ export const GuestRoomPage: React.FC = () => {
                   placeholder="Например: Daft Punk - One More Time"
                   value={songText}
                   onChange={(e) => setSongText(e.target.value)}
-                  className="w-full bg-[#0a0b10] border border-[#232738] focus:border-amber-400 rounded-xl px-4 py-3.5 pl-11 text-white placeholder:text-zinc-600 outline-none transition-colors text-sm shadow-inner"
+                  className="w-full bg-paper border border-rule focus:border-accent rounded-[var(--radius-control)] px-4 py-3 pl-10 text-ink placeholder:text-muted/60 transition-colors text-sm"
                 />
-                <Music className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Music className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
             </div>
 
@@ -368,9 +365,9 @@ export const GuestRoomPage: React.FC = () => {
             <div>
               <label
                 htmlFor="guest-name"
-                className="block text-[11px] font-bold text-zinc-300 mb-1.5 uppercase tracking-wider"
+                className="block text-sm font-semibold text-ink-2 mb-1.5"
               >
-                Ваше имя <span className="text-zinc-500 font-normal">(по желанию)</span>
+                Ваше имя <span className="text-muted font-normal">(по желанию)</span>
               </label>
               <div className="relative">
                 <input
@@ -380,9 +377,9 @@ export const GuestRoomPage: React.FC = () => {
                   placeholder="Как к вам обращаться?"
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
-                  className="w-full bg-[#0a0b10] border border-[#232738] focus:border-amber-400 rounded-xl px-4 py-3.5 pl-11 text-white placeholder:text-zinc-600 outline-none transition-colors text-sm shadow-inner"
+                  className="w-full bg-paper border border-rule focus:border-accent rounded-[var(--radius-control)] px-4 py-3 pl-10 text-ink placeholder:text-muted/60 transition-colors text-sm"
                 />
-                <User className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <User className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
             </div>
 
@@ -390,12 +387,12 @@ export const GuestRoomPage: React.FC = () => {
             <button
               type="submit"
               disabled={submitting || !songText.trim()}
-              className="w-full mt-2 py-4 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.98] font-black text-black text-xs uppercase tracking-wider shadow-lg shadow-amber-400/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
+              className="w-full mt-2 py-3.5 px-4 rounded-[var(--radius-control)] bg-accent hover:bg-accent-hover active:scale-[0.98] font-bold text-accent-ink text-sm whitespace-nowrap transition-colors transition-transform flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {submitting ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin stroke-[2.5]" />
-                  <span>Отправляем трек в эфир...</span>
+                  <span>Отправляем трек</span>
                 </>
               ) : (
                 <>
@@ -410,7 +407,7 @@ export const GuestRoomPage: React.FC = () => {
         {/* История заказов текущего гостя */}
         {mySentRequests.length > 0 && (
           <section className="flex flex-col gap-2.5">
-            <h3 className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider px-1 font-mono">
+            <h3 className="text-sm font-semibold text-ink-2 px-1">
               Ваши отправленные заявки ({mySentRequests.length})
             </h3>
             <div className="flex flex-col gap-2">
@@ -421,31 +418,31 @@ export const GuestRoomPage: React.FC = () => {
                 return (
                   <div
                     key={req.id}
-                    className={`p-3.5 rounded-xl border flex items-center justify-between gap-3 text-xs transition-all ${
+                    className={`p-3.5 rounded-[var(--radius-control)] border flex items-center justify-between gap-3 text-xs transition-colors ${
                       isPlayed
-                        ? 'bg-emerald-950/20 border-emerald-500/30'
+                        ? 'bg-success-bg/50 border-success-rule'
                         : isRejected
-                          ? 'bg-rose-950/20 border-rose-500/25 opacity-70'
-                          : 'bg-[#10121a] border-[#232738]'
+                          ? 'bg-error-bg/40 border-error-rule opacity-75'
+                          : 'bg-paper-2 border-rule'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 truncate">
                       <Music
                         className={`w-3.5 h-3.5 shrink-0 ${
                           isPlayed
-                            ? 'text-emerald-400'
+                            ? 'text-success'
                             : isRejected
-                              ? 'text-rose-400'
-                              : 'text-amber-400'
+                              ? 'text-error'
+                              : 'text-accent'
                         }`}
                       />
                       <span
                         className={`font-medium truncate ${
                           isPlayed
-                            ? 'text-emerald-200'
+                            ? 'text-ink'
                             : isRejected
-                              ? 'text-zinc-400 line-through'
-                              : 'text-zinc-200'
+                              ? 'text-muted line-through'
+                              : 'text-ink-2'
                         }`}
                       >
                         {req.song_text}
@@ -453,18 +450,17 @@ export const GuestRoomPage: React.FC = () => {
                     </div>
 
                     {isPlayed ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-500/40 px-2 py-0.5 rounded-full font-mono shrink-0 shadow-sm shadow-emerald-950/40">
-                        <CheckCircle2 className="w-2.5 h-2.5" />
-                        Сыграно ✨
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-success bg-success-bg border border-success-rule px-2.5 py-0.5 rounded-pill shrink-0">
+                        <CheckCircle2 className="w-3 h-3" />
+                        Сыграно
                       </span>
                     ) : isRejected ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-rose-400 bg-rose-950/80 border border-rose-500/40 px-2 py-0.5 rounded-full font-mono shrink-0">
-                        <AlertCircle className="w-2.5 h-2.5" />
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-error bg-error-bg border border-error-rule px-2.5 py-0.5 rounded-pill shrink-0">
+                        <AlertCircle className="w-3 h-3" />
                         Отклонено
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-medium text-amber-300 bg-amber-950/50 border border-amber-500/30 px-2.5 py-0.5 rounded-full font-mono shrink-0">
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                      <span className="inline-flex items-center text-xs font-medium text-accent bg-paper-3 border border-rule px-2.5 py-0.5 rounded-pill shrink-0">
                         В очереди
                       </span>
                     )}
@@ -476,8 +472,8 @@ export const GuestRoomPage: React.FC = () => {
         )}
       </div>
 
-      <footer className="text-center text-[11px] text-zinc-400 py-3 font-mono">
-        DJ Request Live Table
+      <footer className="text-center text-xs text-muted py-3">
+        DJ Request
       </footer>
     </main>
   );
